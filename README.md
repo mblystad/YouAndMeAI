@@ -19,17 +19,41 @@ Everything else, including logic, structure, and mechanics, was created by AI.
 
 ## How to Play  
 - Use **arrow keys** to move
-- Use **space** do jump if you need to cross tall grass (green block)
+- Use **Space** to jump if you need to cross tall grass (green block)
 - Walk to the right until you reach the end  
 - Fireworks will go off 🎇  
 - That’s it. Really.  
 
-## Installation & Running the Game  
-If, for some reason, you want to try it out:  
+## Installation and running the game
+
+You need Python 3.10 or later and a desktop with a graphical display.
+Download or clone the full repository, including the PNG sprites. The only
+Python dependency is Pygame; `pygame.freetype` ships with it.
+
+From the repository folder on Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+On macOS or Linux:
 
 ```bash
-pip install pygame pygame-freetype
-python main.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py
+```
 
-Why?
-This isn’t meant to be a "real" game, but rather a fun experiment in AI-generated code. It’s a small way to explore how AI can assist in game development with minimal human input. If you want to fork it, break it, or expand on it – go for it! 🚀 Also, I am aware that the points mechanism is in the code, but does not work. I will look into at some point, or not. This is just a proof of concept.
+No extra fonts, account, or network connection are needed after installation.
+If your newest Python version has no Pygame wheel for your platform, try Python
+3.12, which was used for the Linux smoke test.
+
+To run the display-free startup test, use the same environment and run
+`python -m unittest discover -s tests` from the repository folder.
+
+## Why?
+
+This is a small experiment in AI-generated code and game development, not a
+polished game.

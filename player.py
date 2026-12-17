@@ -1,17 +1,22 @@
+from pathlib import Path
+
 import pygame
 from pygame.locals import *
 from settings import *
 
 
+ASSET_DIR = Path(__file__).resolve().parent
+
+
 class Player:
     def __init__(self, x, y):
         # Load player images
-        stand_right = pygame.image.load("playerr.png").convert_alpha()
-        jump_right = pygame.image.load("playerjr.png").convert_alpha()
+        stand_right = pygame.image.load(ASSET_DIR / "playerr.png").convert_alpha()
+        jump_right = pygame.image.load(ASSET_DIR / "playerjr.png").convert_alpha()
         # Optional walk sprite (fallback to stand if missing)
         try:
-            walk_right_raw = pygame.image.load("playersr.png").convert_alpha()
-        except Exception:
+            walk_right_raw = pygame.image.load(ASSET_DIR / "playersr.png").convert_alpha()
+        except (OSError, pygame.error):
             walk_right_raw = stand_right
 
         # Determine the maximum sprite size so animation frames align cleanly
